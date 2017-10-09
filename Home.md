@@ -2,6 +2,7 @@
 Providing application update feature to your DotNet desktop application requires a fair amount of planning and effort. Observation shows that many internal and external enterprise desktop applications are required to update as and when development teams enhance their applications. Consequently, even moderately sized applications can offer best user experience by delivery updates in timely manner without user involvement. Considering the importance of application updates to desktop applications, it becomes imperative to provide an intelligent application updater program to update software installed at client’s machine.
 
 **AppUpdater 2.0 High Level Understanding Diagram**
+![AppUpdater 2.0](https://github.com/pavangayakwad/AppUpdater/blob/master/AppUpdaterHighLevelDesign.jpg)
 
 The AppUpdater is XML based configuration driven, ready to integrate, simple and easy to understand piece of utility for DotNet desktop applications.
 
