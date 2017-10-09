@@ -6,7 +6,7 @@ Specifically, the AppUpdater helps you in the following ways:
 * Easy integration with your .NET application.
 * Simple and easy to understand component with basic functionality to help application developers to spend little time to learn about it and quickly integrate with their application.
 
-+**Common Scenarios**+
+**Common Scenarios**
 The **_SrushtiSoft's AppUpdater_** is designed to support the most common scenarios for self-updating applications: 
 
 * It supports applications that need to be kept up to date with current executable versions.
@@ -14,7 +14,7 @@ The **_SrushtiSoft's AppUpdater_** is designed to support the most common scenar
 * It supports applications that use multiple plug-ins that users can download and activate on .NET applications.
 
 
-**!! Highlights of Version 2.0**
+**Highlights of Version 2.0**
 * Configuration driven. 
 * Provide custom pre and post updates in Dotnet programming language.
 * Simple and Easy to understand and integrate with your existing .NET application.
@@ -22,7 +22,7 @@ The **_SrushtiSoft's AppUpdater_** is designed to support the most common scenar
 * Advertise your product online pages during update activities
 
 
-**!! How to prepare the updates XML file?**
+**How to prepare the updates XML file?**
 1.	Identify all dotnet assemblies and other update files for your application to ship as an update. Let us consider update file names as:
 MyApp.Presenter.dll
 MyApp.View.dll
@@ -91,7 +91,7 @@ So, finally your updates XML file would look like this,
 
 4.	Name the update xml file as MyAppUpdate1_0.xml and host it in the location say, http://www.myapp.com/myapp/1.0/
 
-**!! How to prepare Product configuration file**
+**How to prepare Product configuration file**
 1.	Product configuration file will contain information about the updating product and the location of a updates XML file which will further guide AppUpdater to download and perform update operations. The product configuration file is having only one XML node (i.e, Product) and it looks like this.
 
 <?xml version="1.0" encoding="utf-8"?>
