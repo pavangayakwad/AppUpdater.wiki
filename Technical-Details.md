@@ -35,21 +35,21 @@ http://www.myapp.com/myapp/1.0/MyApp.View.dll
 http://www.myapp.com/myapp/1.0/MyAppHelpers.dll
 
 3.	Now we have to prepare an update xml file which will refer to above published update files. Below is an example for the first update file i.e,MyApp.Presenter.dll.
-<Files>
-<UpdateFile 
-SourceURI=” http://www.myapp.com/myapp/1.0/”
-DestinationFolder=” “
-FileName=”MyApp.Presenter.dll”
-FileRenameTo=” “
-MoreInfoURL=” “
-ShortDescription=” “
- />
-<Files>
+`<Files>`
+`<UpdateFile `
+`SourceURI=” http://www.myapp.com/myapp/1.0/”`
+`DestinationFolder=” “`
+`FileName=”MyApp.Presenter.dll”`
+`FileRenameTo=” “`
+`MoreInfoURL=” “`
+`ShortDescription=” “`
+ `/>`
+`<Files>`
 
 **SourceURI** – is the location where update files are present. +Note: It has to end with “/”+ like in above example, for the entry http://www.myapp.com/myapp/1.0, AppUpdater will throw an error. So the correct URI will be http://www.myapp.com/myapp/1.0/ (I will rectify this in future releases)
 
 **DestinationFolder** –It is the location where the update file needs to be deployed. If you leave it blank, by default, the file will be deployed to the folder where AppUpdater executor is running.  
-+Note: Always deploy AppUpdater in the location where your desktop application executable is installed.+
+_Note: Always deploy AppUpdater in the location where your desktop application executable is installed._
 
 **FileName** – As you might have guessed it by now, this will be your update assembly file name. 
 
