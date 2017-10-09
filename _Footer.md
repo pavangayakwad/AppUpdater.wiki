@@ -1,0 +1,1 @@
+[SrushtiSoft](http://www.srushtisoft.com) is using this component in its commercial desktop products.
