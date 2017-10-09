@@ -37,7 +37,6 @@ http://www.myapp.com/myapp/1.0/MyAppHelpers.dll
 3.	Now we have to prepare an update xml file which will refer to above published update files. Below is an example for the first update file i.e,MyApp.Presenter.dll.
 
 `<Files>
-
 <UpdateFile 
 SourceURI=” http://www.myapp.com/myapp/1.0/”
 DestinationFolder=” “
@@ -45,7 +44,6 @@ FileName=”MyApp.Presenter.dll”
 FileRenameTo=” “
 MoreInfoURL=” “
 ShortDescription=” “/>
-
 <Files>`
 
 **SourceURI** – is the location where update files are present. +Note: It has to end with “/”+ like in above example, for the entry http://www.myapp.com/myapp/1.0, AppUpdater will throw an error. So the correct URI will be http://www.myapp.com/myapp/1.0/ (I will rectify this in future releases)
@@ -59,18 +57,17 @@ Rest of the settings are optional. However it is recommended not to delete them 
 
 **FileRenameTo** –If you are hosting your update files on some other free or partnering website, it may not allow you to host DLL or exe file which can easily be considered as threats. In such scenario you can consider renaming your update files so that they can be hosted. For example rename MyApp.Presenter.dll to MyApp.Presenter.lld. and have configuration file setting as shown below, so that AppUpdater will download your lld file and rename it to dll during update deployment on the client machine.
 
-`
-<Files>
-<UpdateFile 
-SourceURI=” http://www.myapp.com/myapp/1.0/”
-DestinationFolder=” “
-FileName=”MyApp.Presenter.lld”
-FileRenameTo=”MyApp.Presenter.dll”
-MoreInfoURL=” “
-ShortDescription=” “
- />
-<Files>
-`
+`<Files>`
+`<UpdateFile `
+`SourceURI=” http://www.myapp.com/myapp/1.0/”`
+`DestinationFolder=” “`
+`FileName=”MyApp.Presenter.lld”`
+`FileRenameTo=”MyApp.Presenter.dll”`
+`MoreInfoURL=” “`
+`ShortDescription=” “`
+ `/>`
+`<Files>`
+
 
 **MoreInfoURL** – Optional, if not used assign blank as attribute value as shown in the example. This can be your product or any advertising related web link which will be shown by AppUpdater UI during download process is in progress.
 
@@ -78,35 +75,35 @@ ShortDescription=” “
 
 So, finally your updates XML file would look like this,
 
-`<?xml version="1.0" encoding="utf-8"?>
+`<?xml version="1.0" encoding="utf-8"?>`
 
-<Files xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+`<Files xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">`
 
-<PreUpdate AssemblyPath=" "  FullyQualifiedName=" "/>
-<PostUpdate AssemblyPath=" "  FullyQualifiedName=" "/>
+`<PreUpdate AssemblyPath=" "  FullyQualifiedName=" "/>`
+`<PostUpdate AssemblyPath=" "  FullyQualifiedName=" "/>`
 
-  <UpdateFile SourceURI=”http://www.myapp.com/myapp/1.0/" DestinationFolder="" FileName="MyApp.Presenter.lld" RenameFileTo="MyApp.Presenter.dll" MoreInfoURL="http://www.myapp.com/" ShortDescription="Desktop updates" />
+  `<UpdateFile SourceURI=”http://www.myapp.com/myapp/1.0/" DestinationFolder="" FileName="MyApp.Presenter.lld" RenameFileTo="MyApp.Presenter.dll" MoreInfoURL="http://www.myapp.com/" ShortDescription="Desktop updates" />`
 
-  <UpdateFile SourceURI=" http://www.myapp.com/myapp/1.0/" DestinationFolder="" FileName=" MyApp.View.dll" RenameFileTo=" " MoreInfoURL=" " ShortDescription="UI updates" />
+  `<UpdateFile SourceURI=" http://www.myapp.com/myapp/1.0/" DestinationFolder="" FileName=" MyApp.View.dll" RenameFileTo=" " MoreInfoURL=" " ShortDescription="UI updates" />`
 
-  <UpdateFile SourceURI=" http://www.myapp.com/myapp/1.0/" DestinationFolder="" FileName=" MyApp.Helpers.dll" RenameFileTo="" MoreInfoURL=" " ShortDescription="Support file" />
+  `<UpdateFile SourceURI=" http://www.myapp.com/myapp/1.0/" DestinationFolder="" FileName=" MyApp.Helpers.dll" RenameFileTo="" MoreInfoURL=" " ShortDescription="Support file" />`
 
-</Files>`
+`</Files>`
 
 4.	Name the update xml file as MyAppUpdate1_0.xml and host it in the location say, http://www.myapp.com/myapp/1.0/
 
 **How to prepare Product configuration file**
 1.	Product configuration file will contain information about the updating product and the location of a updates XML file which will further guide AppUpdater to download and perform update operations. The product configuration file is having only one XML node (i.e, Product) and it looks like this.
 
-`
-<?xml version="1.0" encoding="utf-8"?>
-<Product xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
-        xmlns:xsd="http://www.w3.org/2001/XMLSchema" 
-        AppVersion="1.0.0" 
-        ProductURL="http://www.srushtisoft.com/documents/quickquest.html" 
-        UpdateVersion="1.0.0" 
-        UpdateFilesXMLPath="http://www.myapp.com/myapp/1.0/MyAppUpdate1_0.xml" />
-`
+
+`<?xml version="1.0" encoding="utf-8"?>`
+`<Product xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" `
+        `xmlns:xsd="http://www.w3.org/2001/XMLSchema" `
+        `AppVersion="1.0.0" `
+        `ProductURL="http://www.srushtisoft.com/documents/quickquest.html" `
+        `UpdateVersion="1.0.0" `
+        `UpdateFilesXMLPath="http://www.myapp.com/myapp/1.0/MyAppUpdate1_0.xml" />`
+
 
 2.	AppUpdater is only interested in *UpdateVersion* and *UpdateFilesXMLPath*.
 3.	There will be two copies of Product configuration files. One on the client’s machine and another on the update server. The client machine product configuration file’s UpdateVersion value should be always lesser than the product configuration file’s UpdateVersion hosted on your application update server.
